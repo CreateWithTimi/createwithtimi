@@ -4,8 +4,10 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import RouteFocus from './components/RouteFocus.jsx';
 import AppLayout from './layouts/AppLayout.jsx';
 import './styles/global.css';
+import './styles/motion.css';
 
 const MotionPage = lazy(() => import('./pages/MotionPage.jsx'));
+const SketchCartCaseStudyPage = lazy(() => import('./pages/SketchCartCaseStudyPage.jsx'));
 const MotionProjectPage = lazy(() => import('./pages/MotionProjectPage.jsx'));
 
 const HomePage = lazy(() => import('./pages/HomePage.jsx'));
@@ -29,6 +31,7 @@ const router = createBrowserRouter([
     ),
     children: [
       { path: 'motion', element: <RouteView><MotionPage /></RouteView> },
+      { path: 'motion/sketchcart', element: <RouteView><SketchCartCaseStudyPage /></RouteView> },
       { path: 'motion/:slug', element: <RouteView><MotionProjectPage /></RouteView> },
       {
         index: true,

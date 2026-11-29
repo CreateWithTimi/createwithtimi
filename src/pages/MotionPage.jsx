@@ -1,16 +1,126 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import { publishedMotionProjects } from '../content/motion.js';
-import { LiveLink, MotionContact, MotionPreview } from '../components/motion/MotionShared.jsx';
-import '../styles/motion.css';
+import MotionSpecimen from '../components/motion/MotionSpecimen.jsx';
+import CapabilityLab from '../components/motion/CapabilityLab.jsx';
+import { MotionContact } from '../components/motion/MotionShared.jsx';
 import MotionTutorials from '../components/motion/MotionTutorials.jsx';
+import '../styles/motion.css';
+
+const MOTION_DISCIPLINES = [
+  'Rive',
+  'State Machines',
+  'View Models',
+  'Character Rigging',
+  'React Integration',
+];
 
 export default function MotionPage() {
-  return <>
-    <section className="site-section--loose motion-hero" aria-labelledby="motion-title"><div className="container-wide editorial-grid motion-split"><div><p className="text-label section-kicker">CWT / Interactive motion</p><h1 id="motion-title">Motion you can<br />interact with.</h1></div><div className="motion-copy"><p className="text-label">Timi / Founder, Create with Timi</p><h2 className="motion-role">Rive Animator &amp; Interactive Motion Designer.</h2><p>I explore how motion responds to people. Within CWT’s multidisciplinary practice, Rive is a way to bring products, characters, and stories into interaction.</p><a className="text-link" href="#selected-motion">Explore the work <span aria-hidden="true">↓</span></a></div></div></section>
-    <section id="selected-motion" className="site-section motion-work" aria-labelledby="motion-work-title"><div className="container-wide"><p className="text-label section-kicker">01 / Selected motion work</p><h2 id="motion-work-title">A small action.<br />A visible response.</h2>{publishedMotionProjects.map(project => <article className="motion-project" key={project.slug}><Link to={`/motion/${project.slug}`} aria-label={`Explore ${project.title}`}><MotionPreview /></Link><div className="editorial-grid motion-split"><div><p className="text-label">{project.classification}</p><h3>{project.shortTitle}</h3></div><div className="motion-copy"><p>{project.description}</p><div className="link-cluster"><Link className="text-link" to={`/motion/${project.slug}`}>Explore case study <span aria-hidden="true">→</span></Link><LiveLink project={project} /></div></div></div></article>)}</div></section>
-    <section className="site-section--loose" aria-labelledby="motion-capabilities-title"><div className="container-wide"><p className="text-label section-kicker">02 / Demonstrated capabilities</p><h2 id="motion-capabilities-title">The thinking<br />behind the movement.</h2><div className="motion-rows">{publishedMotionProjects[0].capabilities.map((item, index) => <article className="motion-row" key={item.title}><p className="text-label">0{index + 1}</p><h3>{item.title}</h3><div className="motion-copy"><p>{item.body}</p><Link className="text-link" to="/motion/drag-to-cart#implementation">See it in Drag to Cart <span aria-hidden="true">→</span></Link></div></article>)}</div></div></section>
-    <MotionTutorials />
-    <section className="site-section motion-lab" aria-labelledby="motion-lab-title"><div className="container-wide editorial-grid motion-split"><div><p className="text-label section-kicker">04 / CWT Motion Lab</p><h2 id="motion-lab-title">Room to experiment.</h2></div><div className="motion-copy"><p>Motion Lab is CWT’s space for interaction experiments and learning through making. Drag to Cart is the first published study here.</p><p>Alongside the tutorials above, explore the experiment and its implementation notes.</p><Link className="text-link" to="/motion/drag-to-cart">Explore the first experiment <span aria-hidden="true">→</span></Link></div></div></section>
-    <MotionContact />
-  </>;
+  const [activeSpecimen, setActiveSpecimen] = useState(null);
+
+  const [flagshipProject, ...secondaryProjects] = publishedMotionProjects;
+
+  return (
+    <>
+      <section className="site-section--loose motion-hero" aria-labelledby="motion-title">
+        <div className="container-wide editorial-grid motion-split">
+          <div>
+            <p className="text-label section-kicker">CWT / Motion Lab</p>
+            <h1 id="motion-title">
+              Motion you can
+              <br />
+              interact with.
+            </h1>
+            <ul className="motion-hero__chips" aria-label="Interactive motion focus areas">
+              {MOTION_DISCIPLINES.map((item) => (
+                <li className="lab-pill" key={item}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="motion-copy">
+            <p className="text-label">Timi / Founder, Create With Timi</p>
+            <h2 className="motion-role">
+              Rive Animator, Motion Designer &amp; Creative Technologist.
+            </h2>
+            <p>
+              I build interactive product components, expressive rigged characters, and
+              data-driven State Machines—combining tactile animation craft with clean React and
+              JavaScript integration.
+            </p>
+            <div className="link-cluster">
+              <a className="text-link" href="#selected-motion">
+                01 Featured work <span aria-hidden="true">↓</span>
+              </a>
+              <a className="text-link" href="#motion-capabilities">
+                02 Under the hood <span aria-hidden="true">↓</span>
+              </a>
+              <a className="text-link" href="#motion-tutorials">
+                03 Tutorials <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="selected-motion"
+        className="site-section--loose motion-work"
+        aria-labelledby="motion-work-title"
+      >
+        <div className="container-wide">
+          <div className="motion-section-head">
+            <div>
+              <p className="text-label section-kicker">01 / Featured interactive work</p>
+              <h2 id="motion-work-title">
+                A small action.
+                <br />A visible response.
+              </h2>
+            </div>
+            <p className="motion-note">
+              Activate any specimen below to test the live interaction inline—only one stage runs
+              at a time to keep browsing calm and responsive.
+            </p>
+          </div>
+
+          <div className="motion-gallery-stack">
+            {flagshipProject ? (
+              <MotionSpecimen
+                project={flagshipProject}
+                isActive={activeSpecimen === flagshipProject.slug}
+                onActivate={(slug) => setActiveSpecimen(slug)}
+                onDeactivate={() => setActiveSpecimen(null)}
+                eager
+              />
+            ) : null}
+
+            {secondaryProjects.length > 0 ? (
+              <div
+                className={`motion-gallery-secondary${
+                  secondaryProjects.length === 1 ? ' motion-gallery-secondary--single' : ''
+                }`}
+              >
+                {secondaryProjects.map((project) => (
+                  <MotionSpecimen
+                    key={project.slug}
+                    project={project}
+                    isActive={activeSpecimen === project.slug}
+                    onActivate={(slug) => setActiveSpecimen(slug)}
+                    onDeactivate={() => setActiveSpecimen(null)}
+                  />
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </section>
+
+      <CapabilityLab />
+
+      <MotionTutorials />
+
+      <MotionContact />
+    </>
+  );
 }

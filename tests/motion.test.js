@@ -1,39 +1,168 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getMotionProject, motionInquiryHref, publishedMotionProjects } from '../src/content/motion.js';
-import { getInquiryContext, validateForm, buildInquiryPayload } from '../src/lib/inquiry.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  getMotionProject,
+  motionCapabilities,
+  motionInquiryHref,
+  publishedMotionProjects,
+} from '../src/content/motion.js';
+import { selectedWork } from '../src/content/home.js';
+import { siteSocialLinks } from '../src/content/site.js';
+import {
+  buildInquiryPayload,
+  getInquiryContext,
+  getStudioOfferContext,
+  validateForm,
+} from '../src/lib/inquiry.js';
 
-const form = { name: ' Test ', email: 'test@example.com', description: 'A role', organization: '', timeline: '', budget: '', enquiryType: 'Remote-job opportunity', around: '', bringing: '', destinations: [] };
-test('only genuine published work resolves; unknown slugs do not', () => {
-  assert.equal(publishedMotionProjects.length, 1);
+const form = {
+  name: ' Test ',
+  email: 'test@example.com',
+  description: 'A role',
+  organization: '',
+  timeline: '',
+  budget: '',
+  enquiryType: 'Remote-job opportunity',
+  around: '',
+  bringing: '',
+  destinations: [],
+};
+
+test('published motion projects resolve cleanly with SketchCart M01 flagship and Drag to Cart M02', () => {
+  assert.equal(publishedMotionProjects.length, 2);
   assert.equal(getMotionProject('draft'), undefined);
-  assert.equal(getMotionProject('drag-to-cart').demo.mode, 'external');
+
+  const sketchcart = getMotionProject('sketchcart');
+  assert.equal(sketchcart.index, 'M01');
+  assert.equal(sketchcart.featured, true);
+  assert.equal(sketchcart.classification, 'Flagship Interactive Product Study');
+  assert.equal(sketchcart.demo.mode, 'rive');
+  assert.equal(sketchcart.demo.riveAsset, '/rive/sketchcart.riv');
+  assert.equal(sketchcart.components.length, 7);
+  assert.deepEqual(
+    sketchcart.components.map((item) => item.artboard),
+    [
+      'ProductSticker',
+      'ColorSwatch',
+      'PaperQuantityStepper',
+      'PaperButton',
+      'SecondaryPaperButton',
+      'PaperIconButton',
+      'OrderCelebration',
+    ],
+  );
+  assert.equal(sketchcart.viewModelContract.length, 7);
+
+  const drag = getMotionProject('drag-to-cart');
+  assert.equal(drag.index, 'M02');
+  assert.equal(drag.classification, 'Interaction Experiment');
+  assert.equal(drag.demo.mode, 'external');
+  assert.ok(Array.isArray(drag.tags) && drag.tags.includes('Rive'));
+  assert.ok(Array.isArray(drag.viewModelContract) && drag.viewModelContract.length > 0);
+  assert.ok(Array.isArray(motionCapabilities) && motionCapabilities.length >= 4);
 });
-test('query context is allowlisted and never changes ordinary studio mode', () => {
-  assert.deepEqual(getInquiryContext('?service=other&project=drag-to-cart'), { isMotion: false, project: null });
-  assert.deepEqual(getInquiryContext('?service=motion&project=unknown'), { isMotion: true, project: null });
-  assert.deepEqual(getInquiryContext(motionInquiryHref('drag-to-cart').split('?')[1]), { isMotion: true, project: 'drag-to-cart' });
+
+test('self-hosted production sketchcart.riv asset exists with valid RIVE header', () => {
+  const rivPath = path.resolve(process.cwd(), 'public/rive/sketchcart.riv');
+  const buffer = fs.readFileSync(rivPath);
+  assert.ok(buffer.length > 10000, 'Expected non-empty production .riv binary');
+  assert.equal(buffer.subarray(0, 4).toString('ascii'), 'RIVE');
 });
+
+test('query context is allowlisted and resolves both SketchCart and Drag to Cart', () => {
+  assert.deepEqual(getInquiryContext('?service=other&project=drag-to-cart'), {
+    isMotion: false,
+    project: null,
+  });
+  assert.deepEqual(getInquiryContext('?service=motion&project=unknown'), {
+    isMotion: true,
+    project: null,
+  });
+  assert.deepEqual(getInquiryContext(motionInquiryHref('sketchcart').split('?')[1]), {
+    isMotion: true,
+    project: 'sketchcart',
+  });
+  assert.deepEqual(getInquiryContext(motionInquiryHref('drag-to-cart').split('?')[1]), {
+    isMotion: true,
+    project: 'drag-to-cart',
+  });
+});
+
+test('studio offer query prefill allowlists known offer types', () => {
+  assert.equal(getStudioOfferContext('?type=world-sprint')?.label, 'World Sprint');
+  assert.equal(getStudioOfferContext('?type=story-world')?.label, 'Story World');
+  assert.equal(getStudioOfferContext('?type=unknown'), null);
+});
+
 test('motion opportunities do not require studio questions or budget', () => {
   assert.deepEqual(validateForm(form, true), {});
   assert.ok(validateForm(form).around);
   assert.ok(validateForm({ ...form, enquiryType: 'unrecognised' }, true).enquiryType);
   assert.ok(validateForm({ ...form, email: 'invalid' }, true).email);
 });
-test('motion payload retains context, reply address, and honeypot without studio questions', () => {
-  const payload = buildInquiryPayload(form, 'bot', { isMotion: true, project: 'drag-to-cart' });
-  assert.equal(payload.Service, 'Motion');
-  assert.equal(payload['Enquiry type'], 'Remote-job opportunity');
-  assert.match(payload['Related project'], /Drag to Cart/);
-  assert.equal(payload._replyto, form.email);
-  assert.equal(payload._gotcha, 'bot');
-  assert.equal(payload['Your name'], 'Test');
-  assert.equal(payload['What are we building around?'], undefined);
+
+test('motion payload retains project context for SketchCart and Drag to Cart without studio questions', () => {
+  const sketchPayload = buildInquiryPayload(form, 'bot', {
+    isMotion: true,
+    project: 'sketchcart',
+  });
+  assert.equal(sketchPayload.Service, 'Motion');
+  assert.match(sketchPayload['Related project'], /SketchCart/);
+  assert.equal(sketchPayload['What are we building around?'], undefined);
+
+  const dragPayload = buildInquiryPayload(form, 'bot', {
+    isMotion: true,
+    project: 'drag-to-cart',
+  });
+  assert.equal(dragPayload.Service, 'Motion');
+  assert.equal(dragPayload['Enquiry type'], 'Remote-job opportunity');
+  assert.match(dragPayload['Related project'], /Drag to Cart/);
+  assert.equal(dragPayload._replyto, form.email);
+  assert.equal(dragPayload._gotcha, 'bot');
+  assert.equal(dragPayload['Your name'], 'Test');
 });
+
 test('studio payload and required questions are preserved', () => {
-  const studio = { ...form, around: 'Brand', bringing: 'An idea', destinations: ['Film / Motion'] };
+  const studio = {
+    ...form,
+    around: 'Brand',
+    bringing: 'An idea',
+    destinations: ['Film / Motion'],
+  };
   assert.deepEqual(validateForm(studio), {});
   const payload = buildInquiryPayload(studio, '');
   assert.equal(payload['Where could it go?'], 'Film / Motion');
   assert.equal(payload.Service, undefined);
+});
+
+test('footer social links include YouTube, X, LinkedIn, and Instagram with accessible labels', () => {
+  const byLabel = Object.fromEntries(siteSocialLinks.map((item) => [item.label, item]));
+  assert.equal(byLabel.YouTube?.href, 'https://www.youtube.com/@Createwithtimi');
+  assert.equal(byLabel.X?.href, 'https://x.com/createwithtimi');
+  assert.equal(
+    byLabel.LinkedIn?.href,
+    'https://www.linkedin.com/in/daramola-oluwatimilehin-b3992927b/',
+  );
+  assert.equal(byLabel.Instagram?.href, 'https://www.instagram.com/createwithtimi_studio/');
+  for (const item of siteSocialLinks) {
+    assert.ok(typeof item.ariaLabel === 'string' && item.ariaLabel.includes('new tab'));
+  }
+});
+
+test('CWT Deck Studio is registered in Selected Work with verified metadata and preview asset', () => {
+  const deckStudio = selectedWork.items.find((item) => item.title === 'CWT Deck Studio');
+  assert.ok(deckStudio, 'Expected CWT Deck Studio in selectedWork.items');
+  assert.equal(deckStudio.category, 'product');
+  assert.equal(deckStudio.type, 'Interactive Product Design / Frontend Development');
+  assert.equal(deckStudio.href, 'https://cwt-deck-studio.vercel.app/');
+  assert.equal(deckStudio.external, true);
+  assert.ok(Array.isArray(deckStudio.tags) && deckStudio.tags.includes('React'));
+
+  const previewPath = path.resolve(
+    process.cwd(),
+    'src/assets/optimized/cwt-deck-studio-preview.jpg',
+  );
+  assert.ok(fs.existsSync(previewPath), 'Expected optimized CWT Deck Studio preview image');
 });

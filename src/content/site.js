@@ -1,5 +1,11 @@
 import { publishedMotionProjects } from './motion.js';
+
 export const siteNavigation = [
+  {
+    label: 'Motion Lab',
+    href: '/motion',
+    kind: 'route',
+  },
   {
     label: 'Work',
     href: '/#work',
@@ -7,10 +13,7 @@ export const siteNavigation = [
     kind: 'section',
   },
   {
-    label: 'Motion', href: '/motion', kind: 'route',
-  },
-  {
-    label: 'How We Work',
+    label: 'Process',
     href: '/#how-we-work',
     sectionId: 'how-we-work',
     kind: 'section',
@@ -19,6 +22,29 @@ export const siteNavigation = [
     label: 'Start a Project',
     href: '/start-a-project',
     kind: 'route',
+  },
+];
+
+export const siteSocialLinks = [
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@Createwithtimi',
+    ariaLabel: 'CreateWithTimi on YouTube (opens in a new tab)',
+  },
+  {
+    label: 'X',
+    href: 'https://x.com/createwithtimi',
+    ariaLabel: 'CreateWithTimi on X (opens in a new tab)',
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/daramola-oluwatimilehin-b3992927b/',
+    ariaLabel: 'Daramola Oluwatimilehin on LinkedIn (opens in a new tab)',
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/createwithtimi_studio/',
+    ariaLabel: 'CreateWithTimi Studio on Instagram (opens in a new tab)',
   },
 ];
 
@@ -37,9 +63,16 @@ const normalizeSiteUrl = (value) => {
 };
 
 const socialImagePath = '/cwt-social-preview.png';
-const siteUrl = normalizeSiteUrl(import.meta.env.VITE_SITE_URL);
+const siteUrl = normalizeSiteUrl(import.meta.env?.VITE_SITE_URL);
 
-export const publicRoutes = ['/', '/work/rangers-legends', '/work/omniretail', '/start-a-project', '/motion', ...publishedMotionProjects.map(project => `/motion/${project.slug}`)];
+export const publicRoutes = [
+  '/',
+  '/work/rangers-legends',
+  '/work/omniretail',
+  '/start-a-project',
+  '/motion',
+  ...publishedMotionProjects.map((project) => `/motion/${project.slug}`),
+];
 
 export const getAbsoluteUrl = (path = '/') => {
   if (!siteUrl) {
@@ -52,18 +85,32 @@ export const getAbsoluteUrl = (path = '/') => {
 
 export const siteMeta = {
   name: 'CreateWithTimi',
-  title: 'CreateWithTimi — We Build Worlds Around Stories People Care About',
+  title: 'CreateWithTimi — Rive Animator, Motion Designer & Creative Technologist',
   description:
-    'CreateWithTimi is a creative-technology studio turning stories, brands and cultural IP into connected digital and physical experiences.',
+    'CreateWithTimi is Timi’s creative-technology studio and interactive motion practice: Rive State Machines, View Models, character animation, React integration, and Story Worlds.',
   socialImagePath,
   socialImageAlt:
-    'CreateWithTimi social preview artwork with the studio positioning: We build worlds around stories people care about.',
+    'CreateWithTimi social preview artwork representing Timi’s interactive motion and creative-technology studio.',
   siteUrl,
 };
 
 export const routeMetadata = {
-  '/motion': { title: 'Interactive Motion & Rive — CreateWithTimi', description: 'Interactive motion by Timi, founder of CWT. Explore Rive experiments, implementation notes, and freelance, contract or remote opportunities.', robots: 'index, follow' },
-  ...Object.fromEntries(publishedMotionProjects.map(project => [`/motion/${project.slug}`, { title: `${project.title} — CreateWithTimi`, description: project.description, robots: 'index, follow' }])),
+  '/motion': {
+    title: 'Motion Lab — Rive & Interactive Motion | CreateWithTimi',
+    description:
+      'Interactive motion lab by Timi, founder of CreateWithTimi. Explore live Rive experiments, State Machines, View Models, tutorials, and product motion architecture.',
+    robots: 'index, follow',
+  },
+  ...Object.fromEntries(
+    publishedMotionProjects.map((project) => [
+      `/motion/${project.slug}`,
+      {
+        title: `${project.title} — CreateWithTimi`,
+        description: project.description,
+        robots: 'index, follow',
+      },
+    ]),
+  ),
   '/': {
     title: siteMeta.title,
     description: siteMeta.description,
@@ -84,7 +131,7 @@ export const routeMetadata = {
   '/start-a-project': {
     title: 'Start a Project — CreateWithTimi',
     description:
-      'Start a focused project inquiry with CreateWithTimi around a story, brand, community, character, culture or idea worth building around.',
+      'Start a focused motion or studio project inquiry with CreateWithTimi — Rive animation, interactive product interfaces, character animation, or Story Worlds.',
     robots: 'index, follow',
   },
 };
