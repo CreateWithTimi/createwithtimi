@@ -8,7 +8,7 @@ import {
   motionInquiryHref,
   publishedMotionProjects,
 } from '../src/content/motion.js';
-import { selectedWork } from '../src/content/home.js';
+import { featuredDeckStudio, selectedWork } from '../src/content/home.js';
 import { siteSocialLinks } from '../src/content/site.js';
 import {
   buildInquiryPayload,
@@ -151,18 +151,28 @@ test('footer social links include YouTube, X, LinkedIn, and Instagram with acces
   }
 });
 
-test('CWT Deck Studio is registered in Selected Work with verified metadata and preview asset', () => {
+test('CWT Deck Studio is featured as Creative Commerce with verified assets and Selected Work consistency', () => {
+  assert.equal(featuredDeckStudio.title, 'CWT Deck Studio');
+  assert.equal(featuredDeckStudio.primaryCta.label, 'Explore Deck Studio');
+  assert.equal(featuredDeckStudio.primaryCta.href, 'https://cwt-deck-studio.vercel.app/');
+  assert.equal(featuredDeckStudio.pillars.length, 3);
+  assert.match(featuredDeckStudio.body, /WhatsApp/i);
+
   const deckStudio = selectedWork.items.find((item) => item.title === 'CWT Deck Studio');
   assert.ok(deckStudio, 'Expected CWT Deck Studio in selectedWork.items');
-  assert.equal(deckStudio.category, 'product');
-  assert.equal(deckStudio.type, 'Interactive Product Design / Frontend Development');
+  assert.equal(deckStudio.category, 'commerce');
+  assert.equal(deckStudio.type, 'Creative Commerce / Product Design / Entrepreneurship');
   assert.equal(deckStudio.href, 'https://cwt-deck-studio.vercel.app/');
   assert.equal(deckStudio.external, true);
-  assert.ok(Array.isArray(deckStudio.tags) && deckStudio.tags.includes('React'));
 
-  const previewPath = path.resolve(
-    process.cwd(),
-    'src/assets/optimized/cwt-deck-studio-preview.jpg',
-  );
-  assert.ok(fs.existsSync(previewPath), 'Expected optimized CWT Deck Studio preview image');
+  for (const filename of [
+    'cwt-deck-studio-preview.jpg',
+    'cwt-deck-studio-builder.jpg',
+    'cwt-deck-pulse.jpg',
+    'cwt-deck-signature.jpg',
+    'cwt-deck-peeps.jpg',
+  ]) {
+    const assetPath = path.resolve(process.cwd(), 'src/assets/optimized', filename);
+    assert.ok(fs.existsSync(assetPath), `Expected optimized asset ${filename}`);
+  }
 });

@@ -8,12 +8,17 @@ import teeImage from '../assets/optimized/tee-01-900.jpg';
 import collectionHeroImage from '../assets/optimized/collection-hero-main-1200.jpg';
 import comicPageImage from '../assets/optimized/comic-page-01-720.jpg';
 import cwtDeckStudioPreview from '../assets/optimized/cwt-deck-studio-preview.jpg';
+import cwtDeckStudioBuilder from '../assets/optimized/cwt-deck-studio-builder.jpg';
+import cwtDeckPulse from '../assets/optimized/cwt-deck-pulse.jpg';
+import cwtDeckSignature from '../assets/optimized/cwt-deck-signature.jpg';
+import cwtDeckPeeps from '../assets/optimized/cwt-deck-peeps.jpg';
 import HeroSpecimen from '../components/motion/HeroSpecimen.jsx';
 import MotionSpecimen from '../components/motion/MotionSpecimen.jsx';
 import { CopyEmailButton } from '../components/motion/MotionShared.jsx';
 import { publishedMotionProjects } from '../content/motion.js';
 import {
   audienceOutcomes,
+  featuredDeckStudio,
   featuredWorld,
   finalCta,
   homeHero,
@@ -27,18 +32,9 @@ import {
 const WORK_FILTERS = [
   { id: 'all', label: 'All' },
   { id: 'motion', label: 'Interactive Motion' },
-  { id: 'product', label: 'Product & Frontend' },
+  { id: 'commerce', label: 'Creative Commerce' },
   { id: 'world', label: 'Story Worlds' },
 ];
-
-const WORK_PREVIEW_ASSETS = {
-  'cwt-deck-studio': {
-    src: cwtDeckStudioPreview,
-    width: 1440,
-    height: 900,
-    hostLabel: 'cwt-deck-studio.vercel.app',
-  },
-};
 
 function Arrow() {
   return <span aria-hidden="true">→</span>;
@@ -296,6 +292,160 @@ export default function HomePage() {
               <li key={item}>{item}</li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section
+        className="deck-studio-feature site-section--loose"
+        aria-labelledby="deck-studio-title"
+      >
+        <div className="container-wide editorial-grid deck-studio-feature__grid">
+          <div className="deck-studio-feature__copy">
+            <p className="text-label section-kicker">{featuredDeckStudio.eyebrow}</p>
+            <h2 id="deck-studio-title">{featuredDeckStudio.title}</h2>
+            <p className="deck-studio-feature__tagline text-label">
+              {featuredDeckStudio.tagline.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </p>
+            <p className="deck-studio-feature__body">{featuredDeckStudio.body}</p>
+
+            <ol className="deck-studio-pillars" aria-label="CWT Deck Studio platform pillars">
+              {featuredDeckStudio.pillars.map((pillar) => (
+                <li className="deck-studio-pillar" key={pillar.index}>
+                  <span className="text-label deck-studio-pillar__index">{pillar.index}</span>
+                  <div>
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="deck-studio-feature__actions">
+              <a
+                className="btn-primary"
+                href={featuredDeckStudio.primaryCta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Explore Deck Studio live website (opens in a new tab)"
+              >
+                {featuredDeckStudio.primaryCta.label} <ExternalArrow />
+              </a>
+              <span className="text-label deck-studio-feature__host">
+                cwt-deck-studio.vercel.app
+              </span>
+            </div>
+          </div>
+
+          <div
+            className="deck-studio-feature__stage"
+            aria-label="CWT Deck Studio physical card decks and digital platform views"
+          >
+            <div className="deck-studio-stage__group">
+              <p className="text-label deck-studio-stage__eyebrow">
+                Physical Card Decks · Original Editions &amp; Client Commissions
+              </p>
+              <div className="deck-studio-stage__physical">
+                <figure className="deck-studio-card">
+                  <div className="deck-studio-card__frame deck-studio-card__frame--portrait">
+                    <img
+                      src={cwtDeckPulse}
+                      alt={featuredDeckStudio.media.pulse.alt}
+                      width="720"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption className="text-label">
+                    {featuredDeckStudio.media.pulse.label}
+                  </figcaption>
+                </figure>
+
+                <figure className="deck-studio-card">
+                  <div className="deck-studio-card__frame deck-studio-card__frame--portrait">
+                    <img
+                      src={cwtDeckSignature}
+                      alt={featuredDeckStudio.media.signature.alt}
+                      width="600"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption className="text-label">
+                    {featuredDeckStudio.media.signature.label}
+                  </figcaption>
+                </figure>
+
+                <figure className="deck-studio-card">
+                  <div className="deck-studio-card__frame deck-studio-card__frame--portrait">
+                    <img
+                      src={cwtDeckPeeps}
+                      alt={featuredDeckStudio.media.peeps.alt}
+                      width="720"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption className="text-label">
+                    {featuredDeckStudio.media.peeps.label}
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div className="deck-studio-stage__group">
+              <p className="text-label deck-studio-stage__eyebrow">
+                Digital Customer Experience · Storefront &amp; Guided Custom Builder
+              </p>
+              <div className="deck-studio-stage__digital">
+                <figure className="deck-studio-card">
+                  <div className="deck-studio-card__frame deck-studio-card__frame--screen">
+                    <img
+                      src={cwtDeckStudioPreview}
+                      alt={featuredDeckStudio.media.storefront.alt}
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption className="text-label">
+                    {featuredDeckStudio.media.storefront.label}
+                  </figcaption>
+                </figure>
+
+                <figure className="deck-studio-card">
+                  <div className="deck-studio-card__frame deck-studio-card__frame--screen">
+                    <img
+                      src={cwtDeckStudioBuilder}
+                      alt={featuredDeckStudio.media.builder.alt}
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption className="text-label">
+                    {featuredDeckStudio.media.builder.label}
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <p className="deck-studio-feature__system text-label">
+            {featuredDeckStudio.systemLine}
+          </p>
+
+          <ul className="media-categories deck-studio-feature__categories" aria-label="CWT Deck Studio capabilities">
+            {featuredDeckStudio.categories.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
 
           <div className="selected-work-index" aria-labelledby="selected-work-title">
             <div className="selected-work-index__header">
@@ -320,79 +470,6 @@ export default function HomePage() {
 
             <div className="selected-work-list">
               {filteredWork.map((item) => {
-                const previewAsset = item.previewKey ? WORK_PREVIEW_ASSETS[item.previewKey] : null;
-
-                if (previewAsset) {
-                  return (
-                    <article className="selected-work-feature" key={item.title}>
-                      <div className="selected-work-feature__media-col">
-                        <a
-                          className="selected-work-feature__media"
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          tabIndex={-1}
-                          aria-hidden="true"
-                        >
-                          <img
-                            src={previewAsset.src}
-                            alt={item.previewAlt}
-                            width={previewAsset.width}
-                            height={previewAsset.height}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </a>
-                      </div>
-
-                      <div className="selected-work-feature__content">
-                        <div className="selected-work-feature__meta">
-                          <span className="text-label selected-work-feature__number">
-                            {item.number}
-                          </span>
-                          <span className="text-label" aria-hidden="true">
-                            /
-                          </span>
-                          <span className="text-label selected-work-feature__type">
-                            {item.type}
-                          </span>
-                        </div>
-
-                        <h4>{item.title}</h4>
-                        <p className="selected-work-feature__desc">{item.role}</p>
-
-                        {item.tags?.length ? (
-                          <ul
-                            className="selected-work-feature__tags"
-                            aria-label={`${item.title} technologies`}
-                          >
-                            {item.tags.map((tag) => (
-                              <li className="lab-pill" key={tag}>
-                                {tag}
-                              </li>
-                            ))}
-                          </ul>
-                        ) : null}
-
-                        <div className="selected-work-feature__actions">
-                          <a
-                            className="btn-primary"
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${item.ctaLabel || 'Visit Live App'} — ${item.title} (opens in a new tab)`}
-                          >
-                            {item.ctaLabel || 'Visit Live App'} <ExternalArrow />
-                          </a>
-                          <span className="text-label selected-work-feature__host">
-                            {previewAsset.hostLabel}
-                          </span>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                }
-
                 const content = (
                   <>
                     <p className="selected-work-row__number text-label">{item.number}</p>
@@ -421,6 +498,7 @@ export default function HomePage() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${item.title} — ${item.type} (opens in a new tab)`}
                       key={item.title}
                     >
                       {content}
@@ -450,7 +528,7 @@ export default function HomePage() {
       >
         <div className="container-wide editorial-grid method-section__intro">
           <div>
-            <p className="text-label section-kicker">03 / Process</p>
+            <p className="text-label section-kicker">04 / Process</p>
             <h2 id="method-title">
               From idea
               <span>to live interaction.</span>
@@ -479,7 +557,7 @@ export default function HomePage() {
 
       <section className="offers-section site-section" aria-labelledby="offers-title">
         <div className="container-wide editorial-grid offers-section__intro">
-          <p className="text-label section-kicker">04 / Ways to work together</p>
+          <p className="text-label section-kicker">05 / Ways to work together</p>
           <h2 id="offers-title">
             Different teams
             <span>need different</span>

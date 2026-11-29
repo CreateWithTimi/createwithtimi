@@ -82,9 +82,67 @@ export const featuredWorld = {
   },
 };
 
+export const featuredDeckStudio = {
+  eyebrow: '03 / Creative Commerce · Product Design · Entrepreneurship',
+  title: 'CWT Deck Studio',
+  tagline: ['Physical card decks.', 'One digital platform to explore, personalize, and order.'],
+  body: 'A creative platform bringing my card deck designs, original games, and custom deck creation into one place. Visitors can explore collections, personalize their own decks, and connect directly through WhatsApp to order.',
+  pillars: [
+    {
+      index: '01',
+      title: 'Portfolio & Commissions',
+      body: 'A home for card deck projects designed and produced by CWT, including client commissions like Peeps & Places and The Library Lagos.',
+    },
+    {
+      index: '02',
+      title: 'Original Card Products',
+      body: 'A storefront where visitors discover and order original card games and conversation decks created by Timi—including NO FOLD, Pulse, and Signature.',
+    },
+    {
+      index: '03',
+      title: 'Custom Deck Creation',
+      body: 'A 5-step guided flow that lets people scope and personalize their own card deck, then continue their order or enquiry directly through WhatsApp.',
+    },
+  ],
+  primaryCta: {
+    label: 'Explore Deck Studio',
+    href: 'https://cwt-deck-studio.vercel.app/',
+  },
+  systemLine: 'Physical card craft connected directly to digital discovery and WhatsApp commerce.',
+  categories: [
+    'Card Design',
+    'Client Commissions',
+    'Original Games',
+    'Custom Deck Builder',
+    'WhatsApp Commerce',
+  ],
+  media: {
+    pulse: {
+      label: 'Original Product · Pulse',
+      alt: 'Pulse conversation deck physical tuck box and printed question card designed by CWT Deck Studio.',
+    },
+    signature: {
+      label: 'Original Product · Signature',
+      alt: 'Signature matte black and gold-foil physical card deck box designed by CWT Deck Studio.',
+    },
+    peeps: {
+      label: 'Client Commission · Peeps & Places',
+      alt: 'Peeps & Places Convo Cards commissioned physical card deck and illustrated prompt cards.',
+    },
+    storefront: {
+      label: 'Digital Storefront · Collections',
+      alt: 'CWT Deck Studio website hero showcasing NO FOLD card decks and storefront navigation.',
+    },
+    builder: {
+      label: 'Custom Creation · 5-Step Builder',
+      alt: 'CWT Deck Studio five-step custom deck creation flow asking "Who’s this deck for?" before connecting to WhatsApp ordering.',
+    },
+  },
+};
+
 export const selectedWork = {
   eyebrow: 'Selected Work',
-  body: 'Interactive Rive prototypes, custom product web experiences, and multidisciplinary Story World studies—showing how movement, storytelling, and frontend craft connect.',
+  body: 'Interactive Rive prototypes, creative commerce platforms, and multidisciplinary Story World studies—showing how motion, physical craft, and digital systems connect.',
   items: [
     {
       number: 'M01',
@@ -105,17 +163,12 @@ export const selectedWork = {
       href: '/motion/drag-to-cart',
     },
     {
-      number: 'P01',
+      number: 'C01',
       title: 'CWT Deck Studio',
-      category: 'product',
-      type: 'Interactive Product Design / Frontend Development',
-      wayIn: 'Product Storefront + Guided Builder',
-      role: 'Editorial web storefront and studio platform for original card games, conversation decks, and bespoke card experiences—featuring a layered CSS deck showcase, curated edition catalogue, custom work archive, and a 5-step guided deck builder.',
-      tags: ['React', 'Vite', 'React Router', 'Interactive UI', 'CSS Architecture'],
-      previewKey: 'cwt-deck-studio',
-      previewAlt:
-        'CWT Deck Studio web application showing the editorial hero "Decks worth putting on the table." alongside fanned NO FOLD card boxes.',
-      ctaLabel: 'Visit Live App',
+      category: 'commerce',
+      type: 'Creative Commerce / Product Design / Entrepreneurship',
+      wayIn: 'Physical Decks + Custom Builder + WhatsApp',
+      role: 'A creative platform bringing my card deck designs, original games, and custom deck creation into one place—connected directly to WhatsApp ordering.',
       href: 'https://cwt-deck-studio.vercel.app/',
       external: true,
     },

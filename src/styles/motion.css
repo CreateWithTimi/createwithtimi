@@ -1142,97 +1142,189 @@
   grid-column: 1 / -1;
 }
 
-.selected-work-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: var(--space-xl);
-  align-items: center;
-  padding-block: var(--space-xl);
-  border-block-end: var(--rule);
+/* -------------------------------------------------------------------------- */
+/* CWT Deck Studio — Creative Commerce Showcase (after Rangers Legends)       */
+/* -------------------------------------------------------------------------- */
+
+.deck-studio-feature {
+  --deck-accent: #7d2027;
+  border-block-start: var(--rule);
 }
 
-.selected-work-feature__media-col {
+.deck-studio-feature__grid {
+  row-gap: var(--space-xl);
+  align-items: start;
+}
+
+.deck-studio-feature__copy {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: var(--space-md);
+  align-content: start;
+  justify-items: start;
   min-width: 0;
 }
 
-.selected-work-feature__media {
+.deck-studio-feature__copy .section-kicker,
+.deck-studio-feature__system,
+.deck-studio-feature__categories li::after {
+  color: var(--deck-accent);
+}
+
+.deck-studio-feature__copy h2 {
+  font-size: clamp(3rem, 5.2vw, 5.25rem);
+  margin: 0;
+}
+
+.deck-studio-feature__tagline {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.deck-studio-feature__tagline span {
   display: block;
+}
+
+.deck-studio-feature__body {
+  color: var(--color-muted);
+  max-width: 46ch;
+  margin: 0;
+}
+
+.deck-studio-pillars {
+  display: grid;
+  width: 100%;
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--rule);
+}
+
+.deck-studio-pillars li + li,
+.media-categories li + li {
+  margin-block-start: 0;
+}
+
+.deck-studio-pillar {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: start;
+  padding-block: 0.9rem;
+  border-block-end: var(--rule);
+}
+
+.deck-studio-pillar__index {
+  color: var(--deck-accent);
+  padding-block-start: 0.2rem;
+}
+
+.deck-studio-pillar h3 {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.deck-studio-pillar p {
+  color: var(--color-muted);
+  font-size: var(--type-small);
+  line-height: 1.5;
+  margin: 0.25rem 0 0;
+}
+
+.deck-studio-feature__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-block-start: var(--space-xs);
+}
+
+.deck-studio-feature__host {
+  color: var(--color-muted);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.deck-studio-feature__stage {
+  grid-column: 6 / span 7;
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.deck-studio-stage__group {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.deck-studio-stage__eyebrow {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.deck-studio-stage__physical {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.deck-studio-stage__digital {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.deck-studio-card {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.deck-studio-card__frame {
   overflow: hidden;
   border: var(--rule-strong);
   border-radius: var(--radius-minimal);
   background: var(--color-stage-tray);
 }
 
-.selected-work-feature__media img {
+.deck-studio-card__frame img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
   transition: transform var(--duration-standard) var(--ease-standard);
 }
 
-.selected-work-feature__content {
-  display: grid;
-  gap: var(--space-sm);
-  align-content: center;
-  justify-items: start;
-  min-width: 0;
+.deck-studio-card__frame--portrait {
+  aspect-ratio: 4 / 5;
 }
 
-.selected-work-feature__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
+.deck-studio-card__frame--screen {
+  aspect-ratio: 16 / 10;
+}
+
+.deck-studio-card figcaption {
   color: var(--color-muted);
 }
 
-.selected-work-feature__number {
-  color: var(--color-ink);
-}
-
-.selected-work-feature__content h4 {
-  font-family: var(--font-body);
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+.deck-studio-feature__system {
+  grid-column: 1 / span 4;
   margin: 0;
 }
 
-.selected-work-feature__desc {
-  max-width: 48ch;
-  color: var(--color-muted);
-  margin: 0;
-}
-
-.selected-work-feature__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: var(--space-xs) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.selected-work-feature__tags li + li {
-  margin-block-start: 0;
-}
-
-.selected-work-feature__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-sm) var(--space-md);
-  margin-block-start: var(--space-sm);
-}
-
-.selected-work-feature__host {
-  color: var(--color-muted);
-  text-transform: none;
-  letter-spacing: 0.02em;
+.deck-studio-feature__categories {
+  grid-column: 5 / span 8;
 }
 
 .inquiry-mode-bar {
@@ -1421,8 +1513,8 @@
     transform: scale(1.03);
   }
 
-  .selected-work-feature:hover .selected-work-feature__media img {
-    transform: scale(1.02);
+  .deck-studio-card:hover .deck-studio-card__frame img {
+    transform: scale(1.025);
   }
 }
 
@@ -1437,6 +1529,10 @@
   .motion-spotlight__meta-col,
   .capability-lab__list,
   .capability-lab__stage,
+  .deck-studio-feature__copy,
+  .deck-studio-feature__stage,
+  .deck-studio-feature__system,
+  .deck-studio-feature__categories,
   .site-footer__identity {
     grid-column: 1 / -1;
   }
@@ -1457,11 +1553,6 @@
   .motion-gallery-secondary {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .selected-work-feature {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-lg);
-  }
 }
 
 @media (max-width: 760px) {
@@ -1472,6 +1563,10 @@
   .site-footer__nav,
   .site-footer__channels {
     grid-column: 1 / -1;
+  }
+
+  .deck-studio-stage__digital {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .motion-split {
@@ -1539,6 +1634,24 @@
   }
 }
 
+@media (max-width: 640px) {
+  .deck-studio-stage__physical {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .deck-studio-stage__physical > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .deck-studio-stage__physical > :last-child .deck-studio-card__frame--portrait {
+    aspect-ratio: 4 / 3;
+  }
+
+  .deck-studio-stage__physical > :last-child .deck-studio-card__frame--portrait img {
+    object-position: center 28%;
+  }
+}
+
 @media (max-width: 420px) {
   .motion-steps {
     grid-template-columns: minmax(0, 1fr);
@@ -1558,7 +1671,7 @@
 @media (prefers-reduced-motion: reduce) {
   .specimen-card:hover .specimen-card__poster,
   .motion-tutorial:hover .motion-tutorial__thumbnail img,
-  .selected-work-feature:hover .selected-work-feature__media img,
+  .deck-studio-card:hover .deck-studio-card__frame img,
   .site-footer__link:hover .site-footer__arrow,
   .site-footer__link:focus-visible .site-footer__arrow,
   .hero-specimen__svg {
