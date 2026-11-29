@@ -17,7 +17,9 @@ import MotionSpecimen from '../components/motion/MotionSpecimen.jsx';
 import { CopyEmailButton } from '../components/motion/MotionShared.jsx';
 import { publishedMotionProjects } from '../content/motion.js';
 import {
+  aboutTimi,
   audienceOutcomes,
+  deckCommissionNote,
   featuredDeckStudio,
   featuredWorld,
   finalCta,
@@ -26,8 +28,10 @@ import {
   motionSpotlight,
   offers,
   selectedWork,
+  storyBridge,
   storyProgression,
 } from '../content/home.js';
+import { siteSocialLinks } from '../content/site.js';
 
 const WORK_FILTERS = [
   { id: 'all', label: 'All' },
@@ -85,9 +89,23 @@ export default function HomePage() {
               <Link className="btn-primary" to={homeHero.primaryCta.href}>
                 {homeHero.primaryCta.label} <Arrow />
               </Link>
-              <a className="text-link" href={homeHero.secondaryCta.href}>
-                {homeHero.secondaryCta.label} <span aria-hidden="true">↓</span>
-              </a>
+              <Link className="btn-secondary" to={homeHero.secondaryCta.href}>
+                {homeHero.secondaryCta.label} <ExternalArrow />
+              </Link>
+            </div>
+
+            <div className="hero-availability" aria-label="Availability and direct contact">
+              <span className="signal-dot" aria-hidden="true" />
+              <p className="hero-availability__text">
+                <span>{homeHero.availability.status}</span>
+                <span aria-hidden="true"> · </span>
+                <a
+                  className="hero-availability__email"
+                  href={`mailto:${homeHero.availability.email}`}
+                >
+                  {homeHero.availability.email}
+                </a>
+              </p>
             </div>
           </div>
 
@@ -154,8 +172,9 @@ export default function HomePage() {
       <section className="story-system site-section" aria-labelledby="story-system-title">
         <div className="container-wide editorial-grid">
           <div className="story-system__intro">
-            <p className="text-label section-kicker">Story → World → Experience</p>
-            <h2 id="story-system-title">We build worlds around stories people care about.</h2>
+            <p className="text-label section-kicker">{storyBridge.eyebrow}</p>
+            <h2 id="story-system-title">{storyBridge.title}</h2>
+            <p className="story-system__bridge">{storyBridge.body}</p>
           </div>
           <div
             className="story-system__map"
@@ -535,8 +554,9 @@ export default function HomePage() {
             </h2>
           </div>
           <p>
-            Whether building a Rive product component or a full Story World, every engagement moves
-            from clear narrative intent to responsive, shippable craft.
+            Whether I’m joining a product team remotely as a Rive specialist or shaping a Story
+            World from scratch, every collaboration moves from clear narrative intent to responsive,
+            shippable craft.
           </p>
         </div>
         <div
@@ -555,9 +575,57 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="about-timi site-section" id="about" aria-labelledby="about-timi-title">
+        <div className="container-wide editorial-grid about-timi__grid">
+          <div className="about-timi__lead">
+            <p className="text-label section-kicker">{aboutTimi.eyebrow}</p>
+            <h2 id="about-timi-title">
+              {aboutTimi.title.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </h2>
+          </div>
+
+          <div className="about-timi__content">
+            <p className="text-body-lg about-timi__body">{aboutTimi.body}</p>
+
+            <dl className="about-timi__facts">
+              {aboutTimi.facts.map((fact) => (
+                <div className="about-timi__fact" key={fact.label}>
+                  <dt className="text-label">{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="about-timi__links">
+              <Link className="btn-primary" to="/start-a-project">
+                Hire / Message Timi <ExternalArrow />
+              </Link>
+              <a
+                className="text-link"
+                href={siteSocialLinks.find((item) => item.label === 'LinkedIn')?.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn <ExternalArrow />
+              </a>
+              <a
+                className="text-link"
+                href={siteSocialLinks.find((item) => item.label === 'X')?.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                X <ExternalArrow />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="offers-section site-section" aria-labelledby="offers-title">
         <div className="container-wide editorial-grid offers-section__intro">
-          <p className="text-label section-kicker">05 / Ways to work together</p>
+          <p className="text-label section-kicker">06 / Ways to work together</p>
           <h2 id="offers-title">
             Different teams
             <span>need different</span>
@@ -574,10 +642,24 @@ export default function HomePage() {
                 <p>{offer.body}</p>
               </div>
               <Link className="text-link offer-row__link" to={offer.href}>
-                Start <Arrow />
+                {offer.ctaLabel || 'Start'} <Arrow />
               </Link>
             </article>
           ))}
+        </div>
+
+        <div className="container-wide">
+          <div className="offers-deck-note">
+            <p>{deckCommissionNote.prompt}</p>
+            <a
+              className="text-link"
+              href={deckCommissionNote.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {deckCommissionNote.ctaLabel} <ExternalArrow />
+            </a>
+          </div>
         </div>
       </section>
 

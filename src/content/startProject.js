@@ -6,12 +6,12 @@ export const startProject = {
     recipient: 'createwithtimi@gmail.com',
   },
   hero: {
-    eyebrow: 'Start a Project / 001',
+    eyebrow: 'Studio & Story Worlds / Enquiry',
     title: ['Have a story?', "Let's find the", 'world inside it.'],
-    body: "Bring us the story, brand, community, character, culture or idea. We'll figure out what it could become.",
+    body: "Bring me the story, brand, community, character, culture, or idea. I'll help shape what it could become across digital and physical surfaces.",
     reassurance: {
       title: "You don't need a finished brief.",
-      body: "That's part of what we can help shape.",
+      body: "A few lines are enough—I reply directly by email within 24–48 hours.",
     },
   },
   steps: [
@@ -99,8 +99,8 @@ export const startProject = {
     success: {
       eyebrow: 'Project received.',
       title: ['The first step', 'is done.', "Now let's see", 'where this', 'could go.'],
-      body: "Thanks for sharing your project with CreateWithTimi. We'll review what you've sent and continue the conversation by email.",
-      cta: 'View our work',
+      body: "Thanks for sharing your project with me. I'll review what you've sent and continue the conversation by email within 24–48 hours.",
+      cta: 'View my work',
       href: '/#work',
     },
     error: {

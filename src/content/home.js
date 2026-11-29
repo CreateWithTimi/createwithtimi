@@ -2,24 +2,34 @@ export const homeHero = {
   eyebrow: 'Timi / Create With Timi',
   roles: 'Rive Animator · Motion Designer · Creative Technologist',
   title: ['Interfaces', 'that move', 'with people.'],
-  body: 'I design and engineer interactive Rive components, State Machines, View Models, rigged characters, and story-driven digital worlds in React.',
+  body: 'I’m Timi—an independent Rive animator, motion designer, and creative technologist. I build live Rive State Machines, View Models, rigged characters, and React experiences, and extend that same craft into Story Worlds and physical card decks.',
   skills: ['Rive', 'State Machines', 'View Models', 'Character Animation', 'React'],
   primaryCta: {
     label: 'Explore Motion Lab',
     href: '/motion',
   },
   secondaryCta: {
-    label: 'Selected Work',
-    href: '#work',
+    label: 'Hire / Work With Me',
+    href: '/start-a-project',
+  },
+  availability: {
+    status: 'Available for remote Rive & Motion roles, product contracts & select studio briefs',
+    email: 'createwithtimi@gmail.com',
   },
 };
 
 export const motionSpotlight = {
-  eyebrow: '01 / Interactive Motion',
+  eyebrow: '01 / Interactive Motion · Where It Starts',
   title: 'Built to be touched, not just watched.',
-  body: 'Playable Rive interaction studies connecting animation, View Model data binding, and real frontend architecture.',
+  body: 'Everything I make starts with responsiveness. These live Rive studies connect expressive animation, View Model data binding, and real React architecture—try SketchCart right here on the page.',
   ctaLabel: 'Open Motion Lab',
   ctaHref: '/motion',
+};
+
+export const storyBridge = {
+  eyebrow: 'From Interfaces to Worlds · Story → World → Experience',
+  title: 'When an interaction grows a universe around it.',
+  body: 'Create With Timi is my independent creative-technology practice. Beyond product UI, I carry the same systems thinking into Story Worlds—expanding one clear narrative across web experiences, comics, film, apparel, and collectibles.',
 };
 
 export const storyProgression = [
@@ -232,40 +242,69 @@ export const methodSteps = [
   },
 ];
 
+export const aboutTimi = {
+  eyebrow: '05 / Behind Create With Timi',
+  title: ['One maker.', 'Independent practice.'],
+  body: 'I’m Daramola Oluwatimilehin (Timi)—a Rive Animator, Motion Designer, and Creative Technologist collaborating remotely with product teams, startups, and cultural brands. Create With Timi is my personal studio: whether you’re hiring me into a remote team or commissioning a focused project, you work directly with me from first prototype to shipped work.',
+  facts: [
+    {
+      label: 'Primary Focus',
+      value: 'Remote Rive / Motion roles & interactive product contracts',
+    },
+    {
+      label: 'Timezone',
+      value: 'WAT (UTC+1) · Async-friendly across UK, EU & US',
+    },
+    {
+      label: 'Response Time',
+      value: 'Direct replies within 24–48 hours',
+    },
+  ],
+};
+
 export const offers = [
   {
     number: '01',
-    title: 'Interactive Motion & Rive',
-    position: 'You want product UI or characters to feel alive.',
-    body: 'Rive State Machines, View Models, character rigs, and React integration—for freelance briefs, contracts, or remote product teams.',
-    href: '/start-a-project?service=motion',
+    title: 'Remote Rive & Motion Roles',
+    position: 'Hiring a Rive Animator, Motion Designer, or Creative Technologist?',
+    body: 'Full-time or embedded remote contract work with product and engineering teams—owning Rive State Machines, View Models, character rigs, and React integration from exploration to shipped PRs.',
+    ctaLabel: 'Discuss a role',
+    href: '/start-a-project?service=motion&enquiry=remote',
   },
   {
     number: '02',
-    title: 'World Sprint',
-    position: "You know there's something bigger.",
-    body: 'We find the story, define its creative world, and prototype the interactive anchor before full production.',
-    href: '/start-a-project?type=world-sprint',
+    title: 'Freelance Rive & Product Motion',
+    position: 'Need interactive UI, mascots, or prototypes shipped cleanly?',
+    body: 'Focused project sprints delivering production-ready .riv files, State Machines, View Model contracts, and accessible React integration with zero handoff friction.',
+    ctaLabel: 'Start a motion brief',
+    href: '/start-a-project?service=motion',
   },
   {
     number: '03',
-    title: 'Story World',
-    position: "You're ready to build the ecosystem.",
-    body: 'We connect storytelling, interactive motion, visual systems, and physical experiences into one coherent world.',
-    href: '/start-a-project?type=story-world',
+    title: 'Story Worlds & Brand Systems',
+    position: 'Building a creative world across digital and physical surfaces?',
+    body: 'Concept direction, visual systems, and interactive web anchors for brands, sports, and original IP—extending one story across web, motion, print, apparel, or collectibles.',
+    ctaLabel: 'Shape a Story World',
+    href: '/start-a-project?service=studio&type=story-world',
   },
 ];
 
+export const deckCommissionNote = {
+  prompt: 'Looking to design or order custom physical card decks?',
+  ctaLabel: 'Build yours at CWT Deck Studio',
+  href: 'https://cwt-deck-studio.vercel.app/',
+};
+
 export const finalCta = {
   eyebrow: "Let's build something tactile",
-  title: ['Have an interaction', 'or story ready', 'to come alive?'],
-  body: 'Tell me about your product interface, Rive brief, character concept, contract, or creative world.',
+  title: ['Hiring for motion', 'or have a brief', 'ready to move?'],
+  body: 'Reach out directly about a remote Rive/Motion role, product contract, interactive prototype, or Story World. A short note is plenty—I reply within 24–48 hours.',
   cta: {
-    label: 'Start a project',
-    href: '/start-a-project',
+    label: 'Shape a Story World',
+    href: '/start-a-project?service=studio',
   },
   motionCta: {
-    label: 'Send a motion enquiry',
-    href: '/start-a-project?service=motion',
+    label: 'Hire / Message Timi',
+    href: '/start-a-project',
   },
 };

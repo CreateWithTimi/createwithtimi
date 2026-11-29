@@ -8,11 +8,12 @@ import {
   motionInquiryHref,
   publishedMotionProjects,
 } from '../src/content/motion.js';
-import { featuredDeckStudio, selectedWork } from '../src/content/home.js';
+import { aboutTimi, featuredDeckStudio, homeHero, offers, selectedWork } from '../src/content/home.js';
 import { siteSocialLinks } from '../src/content/site.js';
 import {
   buildInquiryPayload,
   getInquiryContext,
+  getMotionEnquiryPrefill,
   getStudioOfferContext,
   validateForm,
 } from '../src/lib/inquiry.js';
@@ -71,7 +72,19 @@ test('self-hosted production sketchcart.riv asset exists with valid RIVE header'
   assert.equal(buffer.subarray(0, 4).toString('ascii'), 'RIVE');
 });
 
-test('query context is allowlisted and resolves both SketchCart and Drag to Cart', () => {
+test('query context defaults bare /start-a-project to motion while allowlisting studio and project routes', () => {
+  assert.deepEqual(getInquiryContext(''), {
+    isMotion: true,
+    project: null,
+  });
+  assert.deepEqual(getInquiryContext('?service=studio'), {
+    isMotion: false,
+    project: null,
+  });
+  assert.deepEqual(getInquiryContext('?type=story-world'), {
+    isMotion: false,
+    project: null,
+  });
   assert.deepEqual(getInquiryContext('?service=other&project=drag-to-cart'), {
     isMotion: false,
     project: null,
@@ -88,6 +101,8 @@ test('query context is allowlisted and resolves both SketchCart and Drag to Cart
     isMotion: true,
     project: 'drag-to-cart',
   });
+  assert.equal(getMotionEnquiryPrefill('?service=motion&enquiry=remote'), 'Remote-job opportunity');
+  assert.equal(getMotionEnquiryPrefill('?enquiry=unknown'), '');
 });
 
 test('studio offer query prefill allowlists known offer types', () => {
@@ -175,4 +190,12 @@ test('CWT Deck Studio is featured as Creative Commerce with verified assets and 
     const assetPath = path.resolve(process.cwd(), 'src/assets/optimized', filename);
     assert.ok(fs.existsSync(assetPath), `Expected optimized asset ${filename}`);
   }
+});
+
+test('homepage hero availability, About Timi, and hiring offers prioritize remote Rive/Motion clarity', () => {
+  assert.match(homeHero.availability.status, /remote Rive & Motion roles/i);
+  assert.equal(homeHero.availability.email, 'createwithtimi@gmail.com');
+  assert.equal(aboutTimi.facts.length, 3);
+  assert.match(offers[0].title, /Remote Rive & Motion/i);
+  assert.equal(offers[0].href, '/start-a-project?service=motion&enquiry=remote');
 });

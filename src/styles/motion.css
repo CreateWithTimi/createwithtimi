@@ -177,9 +177,10 @@
   gap: 0.45rem;
   min-height: 2.75rem;
   padding: 0.4rem 0.8rem;
-  border: 1px solid rgba(244, 239, 230, 0.28);
+  border: var(--rule-strong);
   border-radius: var(--radius-minimal);
-  color: var(--color-inverse-text);
+  background: transparent;
+  color: var(--color-ink);
   font-family: var(--font-system);
   font-size: var(--type-label);
   font-weight: var(--weight-system);
@@ -192,6 +193,17 @@
 
 .copy-email-button:hover,
 .copy-email-button:focus-visible {
+  border-color: var(--color-ink);
+  background: var(--color-stage-tray);
+}
+
+.section-inverse .copy-email-button {
+  border-color: rgba(244, 239, 230, 0.28);
+  color: var(--color-inverse-text);
+}
+
+.section-inverse .copy-email-button:hover,
+.section-inverse .copy-email-button:focus-visible {
   border-color: var(--color-inverse-text);
   background: rgba(244, 239, 230, 0.08);
 }
@@ -1327,6 +1339,150 @@
   grid-column: 5 / span 8;
 }
 
+/* -------------------------------------------------------------------------- */
+/* Narrative Bridges, Hero Availability, About Timi & Offers Note             */
+/* -------------------------------------------------------------------------- */
+
+.hero-availability {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-block-start: var(--space-md);
+  padding-block-start: var(--space-sm);
+  border-block-start: var(--rule);
+  max-width: 34rem;
+}
+
+.hero-availability .signal-dot {
+  flex: none;
+  transform: translateY(-1px);
+}
+
+.hero-availability__text {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+.hero-availability__email {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
+}
+
+.story-system__bridge {
+  margin-block-start: var(--space-md);
+  color: var(--color-muted);
+  max-width: 44ch;
+}
+
+.about-timi {
+  border-block-end: var(--rule);
+}
+
+.about-timi__grid {
+  align-items: start;
+  row-gap: var(--space-lg);
+}
+
+.about-timi__lead {
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+
+.about-timi__lead h2 {
+  font-size: clamp(2.85rem, 5.2vw, 5rem);
+  margin-block-start: var(--space-xs);
+}
+
+.about-timi__lead h2 span {
+  display: block;
+}
+
+.about-timi__content {
+  grid-column: 6 / span 7;
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.about-timi__body {
+  color: var(--color-ink);
+  max-width: 56ch;
+  margin: 0;
+}
+
+.about-timi__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding-block: var(--space-md);
+  border-block: var(--rule);
+}
+
+.about-timi__fact {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.about-timi__fact dt {
+  color: var(--color-muted);
+}
+
+.about-timi__fact dd {
+  margin: 0;
+  font-size: var(--type-small);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.about-timi__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.about-timi__links .text-link {
+  margin-block-start: 0;
+}
+
+.offers-deck-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-block-start: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--rule);
+  border-radius: var(--radius-minimal);
+  background: var(--color-stage-tray);
+}
+
+.offers-deck-note p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.offers-deck-note .text-link {
+  margin-block-start: 0;
+}
+
+.inquiry-direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-block-start: var(--space-md);
+}
+
 .inquiry-mode-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1533,6 +1689,8 @@
   .deck-studio-feature__stage,
   .deck-studio-feature__system,
   .deck-studio-feature__categories,
+  .about-timi__lead,
+  .about-timi__content,
   .site-footer__identity {
     grid-column: 1 / -1;
   }
@@ -1565,7 +1723,8 @@
     grid-column: 1 / -1;
   }
 
-  .deck-studio-stage__digital {
+  .deck-studio-stage__digital,
+  .about-timi__facts {
     grid-template-columns: minmax(0, 1fr);
   }
 

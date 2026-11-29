@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { CopyEmailButton } from '../components/motion/MotionShared.jsx';
 import { startProject as studioProject } from '../content/startProject.js';
 import { getMotionProject } from '../content/motion.js';
 import {
   buildInquiryPayload,
   getInquiryContext,
+  getMotionEnquiryPrefill,
   getStudioOfferContext,
   motionEnquiryTypes,
   validateForm,
@@ -13,9 +15,9 @@ import '../styles/motion.css';
 
 const formspreeEndpoint = studioProject.delivery.endpoint;
 
-function buildInitialFormState(offerContext) {
+function buildInitialFormState(offerContext, motionEnquiryPrefill = '') {
   return {
-    enquiryType: '',
+    enquiryType: motionEnquiryPrefill,
     around: '',
     bringing: offerContext?.bringing ?? '',
     destinations: offerContext?.destinations ? [...offerContext.destinations] : [],
@@ -204,14 +206,22 @@ export default function StartAProjectPage() {
   const { search } = useLocation();
   const context = getInquiryContext(search);
   const offerContext = context.isMotion ? null : getStudioOfferContext(search);
+  const motionEnquiryPrefill = context.isMotion ? getMotionEnquiryPrefill(search) : '';
   const formKey = context.isMotion
-    ? `motion:${context.project ?? ''}`
+    ? `motion:${context.project ?? ''}:${motionEnquiryPrefill}`
     : `studio:${offerContext?.type ?? ''}`;
 
-  return <InquiryForm key={formKey} context={context} offerContext={offerContext} />;
+  return (
+    <InquiryForm
+      key={formKey}
+      context={context}
+      offerContext={offerContext}
+      motionEnquiryPrefill={motionEnquiryPrefill}
+    />
+  );
 }
 
-function InquiryForm({ context, offerContext }) {
+function InquiryForm({ context, offerContext, motionEnquiryPrefill }) {
   const { isMotion } = context;
   const relatedProject = context.project ? getMotionProject(context.project) : null;
 
@@ -220,12 +230,12 @@ function InquiryForm({ context, offerContext }) {
         ...studioProject,
         hero: {
           ...studioProject.hero,
-          eyebrow: 'Motion Lab / Enquiry',
-          title: ['Let’s talk', 'motion.'],
-          body: 'Tell me about your Rive brief, product interaction, character animation, contract, or remote-job opportunity.',
+          eyebrow: 'Hire Timi · Remote Roles & Motion Briefs',
+          title: ['Let’s work', 'together.'],
+          body: 'Tell me about a remote Rive/Motion role, product contract, interactive UI brief, or character animation project. You’ll hear back directly from me.',
           reassurance: {
-            title: 'A short introduction is enough.',
-            body: 'Share the project or role, what you need, and any timing you have in mind.',
+            title: 'A short intro is plenty.',
+            body: 'Share the role or brief and rough timing—I reply directly by email within 24–48 hours.',
           },
         },
         steps: [],
@@ -243,13 +253,13 @@ function InquiryForm({ context, offerContext }) {
         },
         submit: {
           ...studioProject.submit,
-          title: ['Let’s talk', 'motion.'],
+          title: ['Send it', 'directly.'],
           action: 'Send enquiry',
           submitting: 'Sending enquiry…',
           success: {
             eyebrow: 'Enquiry received.',
-            title: ['Thanks for', 'getting in touch.'],
-            body: 'Your enquiry has been sent. We’ll continue the conversation by email.',
+            title: ['Thanks for', 'reaching out.'],
+            body: 'Your note is in my inbox. I’ll review it and reply directly by email within 24–48 hours.',
             href: '/motion',
             cta: 'Back to Motion Lab',
           },
@@ -257,7 +267,9 @@ function InquiryForm({ context, offerContext }) {
       }
     : studioProject;
 
-  const [formState, setFormState] = useState(() => buildInitialFormState(offerContext));
+  const [formState, setFormState] = useState(() =>
+    buildInitialFormState(offerContext, motionEnquiryPrefill),
+  );
   const [errors, setErrors] = useState({});
   const [submitStatus, setSubmitStatus] = useState('idle');
   const [submitError, setSubmitError] = useState('');
@@ -372,15 +384,15 @@ function InquiryForm({ context, offerContext }) {
               className="filter-tab"
               aria-current={isMotion ? 'page' : undefined}
               aria-selected={isMotion}
-              to="/start-a-project?service=motion"
+              to="/start-a-project"
             >
-              Interactive Motion &amp; Rive
+              Remote Roles &amp; Motion Briefs
             </Link>
             <Link
               className="filter-tab"
               aria-current={!isMotion ? 'page' : undefined}
               aria-selected={!isMotion}
-              to="/start-a-project"
+              to="/start-a-project?service=studio"
             >
               Story World / Studio Project
             </Link>
@@ -408,6 +420,12 @@ function InquiryForm({ context, offerContext }) {
                   <p className="text-label">{startProject.hero.reassurance.title}</p>
                   <p>{startProject.hero.reassurance.body}</p>
                 </div>
+              </div>
+              <div className="inquiry-direct" aria-label="Direct email contact">
+                <a className="motion-email" href={`mailto:${studioProject.delivery.recipient}`}>
+                  {studioProject.delivery.recipient}
+                </a>
+                <CopyEmailButton email={studioProject.delivery.recipient} />
               </div>
             </div>
 

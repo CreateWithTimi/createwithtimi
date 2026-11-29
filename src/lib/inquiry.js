@@ -1,12 +1,20 @@
 import { getMotionProject } from '../content/motion.js';
 
 export const motionEnquiryTypes = [
+  'Remote-job opportunity',
+  'Contract opportunity',
   'Freelance Rive animation',
   'Interactive product motion',
   'Character animation',
-  'Contract opportunity',
-  'Remote-job opportunity',
 ];
+
+const motionEnquiryPrefillMap = {
+  remote: 'Remote-job opportunity',
+  contract: 'Contract opportunity',
+  rive: 'Freelance Rive animation',
+  product: 'Interactive product motion',
+  character: 'Character animation',
+};
 
 export const studioOfferMap = {
   'story-project': {
@@ -28,11 +36,23 @@ export const studioOfferMap = {
 
 export function getInquiryContext(search) {
   const params = new URLSearchParams(search);
-  const isMotion = params.get('service') === 'motion';
+  const service = params.get('service');
+  const type = params.get('type');
+  const hasStudioType = Boolean(type && Object.hasOwn(studioOfferMap, type));
+  const isMotion = service === 'motion' || (service === null && !hasStudioType);
+
   return {
     isMotion,
     project: isMotion ? getMotionProject(params.get('project'))?.slug ?? null : null,
   };
+}
+
+export function getMotionEnquiryPrefill(search) {
+  const params = new URLSearchParams(search);
+  const key = params.get('enquiry');
+  return key && Object.hasOwn(motionEnquiryPrefillMap, key)
+    ? motionEnquiryPrefillMap[key]
+    : '';
 }
 
 export function getStudioOfferContext(search) {

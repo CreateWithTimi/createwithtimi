@@ -13,13 +13,13 @@ export const siteNavigation = [
     kind: 'section',
   },
   {
-    label: 'Process',
-    href: '/#how-we-work',
-    sectionId: 'how-we-work',
+    label: 'About',
+    href: '/#about',
+    sectionId: 'about',
     kind: 'section',
   },
   {
-    label: 'Start a Project',
+    label: 'Hire / Contact',
     href: '/start-a-project',
     kind: 'route',
   },
