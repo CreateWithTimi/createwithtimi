@@ -318,29 +318,68 @@
   background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
   overflow: hidden;
   user-select: none;
-  touch-action: manipulation;
-  cursor: crosshair;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.hero-specimen__viewport--mascot {
+  aspect-ratio: 13 / 11;
+}
+
+.hero-specimen__viewport:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -4px;
+}
+
+.hero-specimen__rive-canvas {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-specimen__rive-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-specimen__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.hero-specimen__fallback--hidden {
+  opacity: 0;
 }
 
 .hero-specimen__hint {
   position: absolute;
-  inset-block-end: 0.75rem;
-  inset-inline-start: 1rem;
+  z-index: 2;
+  inset-block-end: 0.7rem;
+  inset-inline-start: 0.85rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid rgba(16, 16, 14, 0.14);
+  border-radius: var(--radius-minimal);
+  background: rgba(250, 248, 243, 0.88);
+  color: var(--color-ink);
   pointer-events: none;
 }
 
 .hero-specimen__mode-badge {
   position: absolute;
+  z-index: 2;
   inset-block-start: 0.75rem;
-  inset-inline-end: 1rem;
+  inset-inline-end: 0.85rem;
   pointer-events: none;
-}
-
-.hero-specimen__svg {
-  width: min(86%, 24rem);
-  height: auto;
-  overflow: visible;
-  transition: transform var(--duration-standard) var(--ease-standard);
 }
 
 .hero-specimen__controls {
@@ -1734,6 +1773,10 @@
 
   .hero-specimen__viewport {
     aspect-ratio: 4 / 3;
+  }
+
+  .hero-specimen__viewport--mascot {
+    aspect-ratio: 1 / 1;
   }
 
   .specimen-card__poster,

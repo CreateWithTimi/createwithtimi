@@ -65,11 +65,16 @@ test('published motion projects resolve cleanly with SketchCart M01 flagship and
   assert.ok(Array.isArray(motionCapabilities) && motionCapabilities.length >= 4);
 });
 
-test('self-hosted production sketchcart.riv asset exists with valid RIVE header', () => {
-  const rivPath = path.resolve(process.cwd(), 'public/rive/sketchcart.riv');
-  const buffer = fs.readFileSync(rivPath);
-  assert.ok(buffer.length > 10000, 'Expected non-empty production .riv binary');
-  assert.equal(buffer.subarray(0, 4).toString('ascii'), 'RIVE');
+test('self-hosted production sketchcart.riv and hero-mascot.riv assets exist with valid RIVE headers', () => {
+  for (const filename of ['sketchcart.riv', 'hero-mascot.riv']) {
+    const rivPath = path.resolve(process.cwd(), 'public/rive', filename);
+    const buffer = fs.readFileSync(rivPath);
+    assert.ok(buffer.length > 10000, `Expected non-empty production ${filename} binary`);
+    assert.equal(buffer.subarray(0, 4).toString('ascii'), 'RIVE');
+  }
+
+  const fallbackPath = path.resolve(process.cwd(), 'src/assets/motion/hero-mascot-fallback.svg');
+  assert.ok(fs.existsSync(fallbackPath), 'Expected transparent HeroMascot static fallback SVG');
 });
 
 test('query context defaults bare /start-a-project to motion while allowlisting studio and project routes', () => {
